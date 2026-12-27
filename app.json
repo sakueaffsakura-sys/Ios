@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Better Anime",
+    "slug": "ios",
+    "owner": "nolllo",
+    "version": "1.0.0",
+    "platforms": ["ios"],
+    "ios": {
+      "bundleIdentifier": "com.betteranime.ios",
+      "buildNumber": "1",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "ipa": {
+      "distribution": "internal",
+      "withoutCredentials": true,
+      "ios": {
+        "image": "latest",
+        "config": "ios-sideloadly.yml"
+      }
+    }
+  }
+}

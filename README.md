@@ -2,7 +2,14 @@
 
 App nativo em SwiftUI (iOS 17+), com o mesmo catálogo, conta, perfis e lista do app Android e do site betteranime.org.
 
-## Como compilar
+## Compilar pelo Expo (expo.dev)
+1. Em expo.dev → projeto **ios** (conta nolllo) → **Project settings → GitHub**: conecte este repositório.
+2. Em **Builds → Build from GitHub**: branch `main`, plataforma **iOS**, perfil **ipa**.
+3. Quando terminar, baixe o `.ipa` na página do build e instale pelo Sideloadly.
+
+A receita está em `eas.json` e `.eas/build/ios-sideloadly.yml` (gera o projeto com XcodeGen e compila sem assinatura).
+
+## Compilar pelo GitHub Actions
 Todo push na `main` compila no GitHub (Mac na nuvem) e gera um `.ipa` sem assinatura em **Actions → Artifacts**.
 Instale no iPhone pelo **Sideloadly** (Windows/Mac) com o seu Apple ID.
 
