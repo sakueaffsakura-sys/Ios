@@ -4,7 +4,7 @@ App nativo em SwiftUI (iOS 17+), com o mesmo catálogo, conta, perfis e lista do
 
 ## Compilar pelo Expo (expo.dev)
 1. Em expo.dev → projeto **ios** (conta nolllo) → **Project settings → GitHub**: conecte este repositório.
-2. Em **Builds → Build from GitHub**: branch `main`, plataforma **iOS**, perfil **ipa**.
+2. Em **Builds → Build from GitHub**: branch `main`, plataforma **iOS**, perfil **production** (ou ipa/preview, são iguais).
 3. Quando terminar, baixe o `.ipa` na página do build e instale pelo Sideloadly.
 
 A receita está em `eas.json` e `.eas/build/ios-sideloadly.yml` (gera o projeto com XcodeGen e compila sem assinatura).

@@ -4,13 +4,19 @@
     "appVersionSource": "local"
   },
   "build": {
-    "ipa": {
+    "production": {
       "distribution": "internal",
       "withoutCredentials": true,
       "ios": {
         "image": "latest",
         "config": "ios-sideloadly.yml"
       }
+    },
+    "preview": {
+      "extends": "production"
+    },
+    "ipa": {
+      "extends": "production"
     }
   }
 }
