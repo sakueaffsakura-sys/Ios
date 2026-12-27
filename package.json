@@ -2,5 +2,8 @@
   "name": "betteranime-ios",
   "version": "1.0.0",
   "private": true,
-  "description": "Better Anime para iPhone (SwiftUI nativo). O Expo (EAS) só é usado para compilar o .ipa."
+  "description": "Better Anime para iPhone (SwiftUI nativo). O Expo (EAS) só é usado para compilar o .ipa.",
+  "dependencies": {
+    "expo": "~58.1.5"
+  }
 }
