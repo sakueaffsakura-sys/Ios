@@ -1,5 +1,5 @@
-build/
-Payload/
+/build/
+/Payload/
 *.ipa
 *.xcodeproj/
 build.log

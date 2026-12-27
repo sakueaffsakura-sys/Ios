@@ -1,0 +1,32 @@
+# .ipa sem assinatura para instalar com o Sideloadly (ele assina com o seu Apple ID).
+build:
+  name: Better Anime iOS (.ipa para o Sideloadly)
+  steps:
+    - eas/checkout
+    - run:
+        name: Gerar o projeto do Xcode (XcodeGen)
+        command: |
+          xcodebuild -version
+          curl -sSL -o /tmp/xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/latest/download/xcodegen.zip
+          rm -rf /tmp/xg && unzip -q /tmp/xcodegen.zip -d /tmp/xg
+          /tmp/xg/xcodegen/bin/xcodegen generate
+    - run:
+        name: Compilar o app
+        command: |
+          set -o pipefail
+          xcodebuild -project BetterAnime.xcodeproj -scheme BetterAnime -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log || { grep -E "error:" build.log | sort -u | head -80; exit 1; }
+    - run:
+        name: Empacotar o .ipa
+        command: |
+          APP=$(find build/Build/Products/Release-iphoneos -maxdepth 1 -name "*.app" | head -1)
+          rm -rf Payload && mkdir -p Payload && cp -R "$APP" Payload/
+          zip -qry BetterAnime.ipa Payload
+          ls -lh BetterAnime.ipa
+    - eas/upload_artifact:
+        name: Enviar o .ipa
+        inputs:
+          type: application-archive
+          path: BetterAnime.ipa
